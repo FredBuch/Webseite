@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übersicht – Frederik Buchmann</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">Frederik Buchmann</a>
+  <nav>
+    <a href="uebersicht.html" aria-current="page">All</a>
+    <a href="index.html">Random</a>
+    <a href="info.html">Info</a>
+  </nav>
+</header>
+
+<main>
+  <div class="kacheln" id="kacheln"></div>
+</main>
+
+<footer>
+  <a href="impressum.html">Impressum</a>
+</footer>
+
+<script src="projekte.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let start = 1; // Nummer des ersten Bildes jedes Projekts auf der Startseite
+  document.getElementById('kacheln').innerHTML = PROJEKTE.map(p => {
+    const html =
+      '<a class="kachel" href="index.html#' + start + '">' +
+        '<img src="bilder/' + esc(p.bilder[0]) + '" alt="' + esc(p.titel) + '" loading="lazy">' +
+        '<span>' + esc(p.titel) + '<br><span class="grau">' +
+          esc([p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ')) +
+        '</span></span>' +
+      '</a>';
+    start += p.bilder.length;
+    return html;
+  }).join('');
+}
+</script>
+</body>
+</html>

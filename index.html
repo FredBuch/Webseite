@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frederik Buchmann</title>
+<meta name="claude:search" content="Schlichte Portfolio-Webseite eines Industriedesigners. Auf der Startseite wird ein großes Projektbild nach dem anderen gezeigt, ein Klick führt zum nächsten. Weißer Grund, schwarze Schrift, Navigation zu einer Kachel-Übersicht aller Projekte und einer Info-Seite.">
+<meta name="description" content="Industriedesign von Frederik Buchmann">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">Frederik Buchmann</a>
+  <nav>
+    <a href="uebersicht.html">All</a>
+    <a href="index.html" aria-current="page">Random</a>
+    <a href="info.html">Info</a>
+  </nav>
+</header>
+
+<main>
+  <button class="bild" id="weiter" aria-label="Nächstes Bild"><img id="foto" alt=""></button>
+  <div class="zeile">
+    <span id="angaben"></span>
+    <span class="pfeile">
+      <button id="zurueck" aria-label="Vorheriges Bild">←</button>
+      <span class="grau" id="zahl"></span>
+      <button id="vor" aria-label="Nächstes Bild">→</button>
+    </span>
+  </div>
+  <p class="grau" id="text"></p>
+</main>
+
+<footer>
+  <a href="impressum.html">Impressum</a>
+</footer>
+
+<script src="projekte.js"></script>
+<script>
+{
+  // Alle Bilder aller Projekte hintereinander
+  const alle = [];
+  PROJEKTE.forEach(p => p.bilder.forEach(b => alle.push({ p, b })));
+
+  // Zufällige Reihenfolge, bei jedem Klick auf "Random" neu gemischt
+  const folge = alle.map((_, i) => i);
+  for (let i = folge.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [folge[i], folge[j]] = [folge[j], folge[i]];
+  }
+  let pos = 0;
+  const nr = () => folge[pos];
+  const zeige = () => {
+    const { p, b } = alle[nr()];
+    document.getElementById('foto').src = 'bilder/' + b;
+    document.getElementById('foto').alt = p.titel;
+    document.getElementById('angaben').textContent =
+      [p.titel, p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ');
+    document.getElementById('text').textContent = p.text;
+    document.getElementById('zahl').textContent = (pos + 1) + ' / ' + alle.length;
+  };
+  const geh = schritt => {
+    pos = (pos + schritt + folge.length) % folge.length;
+    history.replaceState(null, '', '#' + (nr() + 1));
+    zeige();
+  };
+  // Kommt man von einer Kachel (z. B. index.html#4), startet es mit diesem Bild
+  const ausAdresse = () => {
+    const n = parseInt(location.hash.slice(1), 10);
+    if (n >= 1 && n <= alle.length) pos = folge.indexOf(n - 1);
+    zeige();
+  };
+
+  document.getElementById('weiter').addEventListener('click', () => geh(1));
+  document.getElementById('vor').addEventListener('click', () => geh(1));
+  document.getElementById('zurueck').addEventListener('click', () => geh(-1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') geh(1);
+    if (e.key === 'ArrowLeft') geh(-1);
+  });
+  window.addEventListener('hashchange', ausAdresse);
+  ausAdresse();
+}
+</script>
+</body>
+</html>

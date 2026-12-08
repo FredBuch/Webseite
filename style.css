@@ -1,0 +1,74 @@
+/* Einfaches Layout: weiß, schwarz, eine Schrift. */
+* { box-sizing: border-box; min-width: 0; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+
+/* Kopfzeile */
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  padding: 20px max(4vw, 16px);
+}
+header nav { display: flex; gap: 20px; }
+header nav a[aria-current] { text-decoration: underline; }
+
+main { padding: 0 max(4vw, 16px) 40px; }
+
+/* Startseite: ein Bild nach dem anderen */
+.bild {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: e-resize;
+  height: calc(100vh - 190px); height: calc(100svh - 190px); min-height: 280px;
+}
+.bild img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.zeile {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px;
+  padding-top: 14px;
+}
+.zeile .grau, .grau { color: #888; }
+.pfeile { display: flex; gap: 16px; }
+.pfeile button {
+  font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
+  min-height: 24px;
+}
+
+/* Übersicht: Kacheln */
+.kacheln {
+  display: grid; gap: 28px 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr)); /* Desktop: 6 x 2 = 12 Projekte */
+}
+@media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kachel img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #eee;
+}
+.kachel span { display: block; padding-top: 6px; font-size: 14px; line-height: 1.35; }
+.kachel span span { display: inline; padding: 0; font-size: 13px; }
+.kachel:hover { text-decoration: none; }
+.kachel:hover img { opacity: .85; }
+
+/* Info */
+.info { max-width: 560px; }
+.info h2 { font-size: inherit; font-weight: normal; color: #888; margin: 28px 0 4px; }
+.info p { margin: 0 0 10px; }
+
+/* Fußzeile: nur das Impressum */
+footer { padding: 24px max(4vw, 16px) 28px; font-size: 13px; color: #888; }
+
+/* Handy */
+@media (max-width: 600px) {
+  header { padding: 14px 16px; }
+  main { padding: 0 16px 24px; }
+  /* Startseite: Bild etwas kleiner, damit der Text darunter sofort sichtbar ist */
+  .bild { height: auto; min-height: 0; }
+  .bild img { height: auto; max-height: 58svh; }
+  /* All: 3 x 3 = 9 Kacheln */
+  .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+  .kachel span { font-size: 13px; }
+  .kachel span span, .kachel br { display: none; }
+}
