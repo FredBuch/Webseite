@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt – Frederik Buchmann Design</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">Frederik Buchmann Design</a>
+  <nav>
+    <a href="uebersicht.html" aria-current="page">All</a>
+    <a href="index.html">Random</a>
+    <a href="info.html">Info</a>
+  </nav>
+</header>
+
+<main>
+  <button class="bild" id="weiter" data-t-label="weiter" aria-label="Nächstes Bild"><img id="foto" alt=""></button>
+  <div class="zeile">
+    <span id="angaben"></span>
+    <span class="pfeile">
+      <button id="zurueck" data-t-label="zurueck" aria-label="Vorheriges Bild">←</button>
+      <span class="grau" id="zahl"></span>
+      <button id="vor" data-t-label="weiter" aria-label="Nächstes Bild">→</button>
+    </span>
+  </div>
+  <p class="grau" id="text"></p>
+</main>
+
+<footer>
+  <a href="impressum.html" data-t="impressum">Impressum</a>
+</footer>
+
+<script src="projekte.js"></script>
+<script src="sprache.js"></script>
+<script src="suche.js"></script>
+<script>
+{
+  // Das Projekt aus der Adresse holen (z. B. projekt.html#tischleuchte)
+  let projekt = null, pos = 0;
+  const zeige = () => {
+    if (!projekt) return;
+    const p = projekt, b = p.bilder[pos];
+    document.getElementById('foto').src = 'bilder/' + b;
+    document.getElementById('foto').alt = uebersetze(p.titel);
+    document.getElementById('angaben').textContent =
+      [uebersetze(p.titel), p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ');
+    document.getElementById('text').textContent = uebersetze(p.text);
+    document.getElementById('zahl').textContent = (pos + 1) + ' / ' + p.bilder.length;
+    document.title = uebersetze(p.titel) + ' – Frederik Buchmann Design';
+  };
+  const geh = schritt => {
+    if (!projekt) return;
+    const n = projekt.bilder.length;
+    pos = (pos + schritt + n) % n;
+    zeige();
+  };
+  const ausAdresse = () => {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    projekt = PROJEKTE.find(p => p.slug === slug);
+    if (!projekt) { location.replace('uebersicht.html'); return; }
+    pos = 0;
+    zeige();
+  };
+
+  // Klick/Tippen: linkes Drittel = zurück, sonst = weiter
+  const flaeche = document.getElementById('weiter');
+  let gewischt = false;
+  flaeche.addEventListener('click', e => {
+    if (gewischt) { gewischt = false; return; }
+    const r = flaeche.getBoundingClientRect();
+    geh(e.clientX && e.clientX - r.left < r.width / 3 ? -1 : 1);
+  });
+  // Maus zeigt die Richtung an
+  flaeche.addEventListener('mousemove', e => {
+    const r = flaeche.getBoundingClientRect();
+    flaeche.style.cursor = e.clientX - r.left < r.width / 3 ? 'w-resize' : 'e-resize';
+  });
+  // Wischen auf dem Handy: nach links = weiter, nach rechts = zurück
+  let startX = null, startY = null;
+  flaeche.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true });
+  flaeche.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      gewischt = true;
+      setTimeout(() => { gewischt = false; }, 400);
+      geh(dx < 0 ? 1 : -1);
+    }
+  });
+  document.getElementById('vor').addEventListener('click', () => geh(1));
+  document.getElementById('zurueck').addEventListener('click', () => geh(-1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') geh(1);
+    if (e.key === 'ArrowLeft') geh(-1);
+  });
+  window.addEventListener('hashchange', ausAdresse);
+  document.addEventListener('sprache', zeige);
+  ausAdresse();
+}
+</script>
+</body>
+</html>

@@ -44,15 +44,12 @@
 
   const zeichne = () => {
     const q = norm(feld.value.trim());
-    let start = 1; // Nummer des ersten Bildes jedes Projekts auf der Startseite
     let treffer = 0;
     const html = PROJEKTE.map(p => {
-      const nr = start;
-      start += p.bilder.length;
       const inhalt = norm([alleTexte(p.titel), p.jahr, p.client, alleTexte(p.text)].join(' '));
       if (q && !q.split(/\s+/).every(w => inhalt.includes(w))) return '';
       treffer++;
-      return '<a class="kachel" href="index.html#' + nr + '">' +
+      return '<a class="kachel" href="projekt.html#' + encodeURIComponent(p.slug) + '">' +
           '<img src="bilder/' + esc(p.bilder[0]) + '" alt="' + esc(uebersetze(p.titel)) + '" loading="lazy">' +
           '<span>' + esc(uebersetze(p.titel)) + '<br><span class="grau">' +
             esc([p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ')) +

@@ -169,3 +169,20 @@ const PROJEKTE = [
     bilder: ["kanne-3.jpg"]
   }
 ];
+
+// ------------------------------------------------------------
+//  Ab hier nichts ändern: Jedes Projekt bekommt automatisch eine
+//  eigene Adresse, z. B. projekt.html#tischleuchte
+// ------------------------------------------------------------
+{
+  const vergeben = {};
+  PROJEKTE.forEach(p => {
+    const name = (p.titel && typeof p.titel === "object") ? (p.titel.de || p.titel.en) : p.titel;
+    let s = String(name || "projekt").toLowerCase()
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "projekt";
+    if (vergeben[s]) { vergeben[s]++; s = s + "-" + vergeben[s]; } else vergeben[s] = 1;
+    p.slug = s;
+  });
+}
