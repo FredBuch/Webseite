@@ -19,6 +19,11 @@
 </header>
 
 <main>
+  <div class="suche" id="suchleiste" hidden>
+    <input type="search" id="suchfeld" data-t-ph="suchen" placeholder="Suchen …" autocomplete="off">
+  </div>
+  <p class="grau" id="leer" data-t="leer" hidden>Nichts gefunden.</p>
+  <p id="info-treffer" hidden><a href="info.html" data-t="inInfo">Gefunden auf der Info-Seite →</a></p>
   <div class="kacheln" id="kacheln"></div>
 </main>
 
@@ -28,25 +33,46 @@
 
 <script src="projekte.js"></script>
 <script src="sprache.js"></script>
+<script src="suche.js"></script>
 <script>
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Für die Suche: klein schreiben, Akzente weg (é → e)
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const alleTexte = w => (w && typeof w === 'object') ? Object.values(w).join(' ') : (w || '');
+  const feld = document.getElementById('suchfeld');
+
   const zeichne = () => {
-  let start = 1; // Nummer des ersten Bildes jedes Projekts auf der Startseite
-  document.getElementById('kacheln').innerHTML = PROJEKTE.map(p => {
-    const html =
-      '<a class="kachel" href="index.html#' + start + '">' +
-        '<img src="bilder/' + esc(p.bilder[0]) + '" alt="' + esc(uebersetze(p.titel)) + '" loading="lazy">' +
-        '<span>' + esc(uebersetze(p.titel)) + '<br><span class="grau">' +
-          esc([p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ')) +
-        '</span></span>' +
-      '</a>';
-    start += p.bilder.length;
-    return html;
-  }).join('');
+    const q = norm(feld.value.trim());
+    let start = 1; // Nummer des ersten Bildes jedes Projekts auf der Startseite
+    let treffer = 0;
+    const html = PROJEKTE.map(p => {
+      const nr = start;
+      start += p.bilder.length;
+      const inhalt = norm([alleTexte(p.titel), p.jahr, p.client, alleTexte(p.text)].join(' '));
+      if (q && !q.split(/\s+/).every(w => inhalt.includes(w))) return '';
+      treffer++;
+      return '<a class="kachel" href="index.html#' + nr + '">' +
+          '<img src="bilder/' + esc(p.bilder[0]) + '" alt="' + esc(uebersetze(p.titel)) + '" loading="lazy">' +
+          '<span>' + esc(uebersetze(p.titel)) + '<br><span class="grau">' +
+            esc([p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ')) +
+          '</span></span>' +
+        '</a>';
+    }).join('');
+    document.getElementById('kacheln').innerHTML = html;
+    // Info-Seite mitdurchsuchen
+    const info = norm(['Frederik Buchmann', alleTexte(TEXTE.ueber), 'kontakt contact kontakt@frederik-buchmann.de'].join(' '));
+    const inInfo = !!q && q.split(/\s+/).every(w => info.includes(w));
+    document.getElementById('info-treffer').hidden = !inInfo;
+    document.getElementById('leer').hidden = !q || treffer > 0 || inInfo;
   };
-  zeichne();
+
+  feld.addEventListener('input', zeichne);
+  feld.addEventListener('keydown', e => { if (e.key === 'Escape') { feld.value = ''; zeichne(); } });
+  document.addEventListener('suche', zeichne);
   document.addEventListener('sprache', zeichne);
+  if (location.hash === '#suche') { document.getElementById("suchleiste").hidden = false; feld.focus({ preventScroll: true }); }
+  zeichne();
 }
 </script>
 </body>

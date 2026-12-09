@@ -39,6 +39,7 @@
 
 <script src="projekte.js"></script>
 <script src="sprache.js"></script>
+<script src="suche.js"></script>
 <script>
 {
   // Alle Bilder aller Projekte hintereinander
@@ -74,7 +75,35 @@
     zeige();
   };
 
-  document.getElementById('weiter').addEventListener('click', () => geh(1));
+  // Klick/Tippen: linkes Drittel = zurück, sonst = weiter
+  const flaeche = document.getElementById('weiter');
+  let gewischt = false;
+  flaeche.addEventListener('click', e => {
+    if (gewischt) { gewischt = false; return; }
+    const r = flaeche.getBoundingClientRect();
+    geh(e.clientX && e.clientX - r.left < r.width / 3 ? -1 : 1);
+  });
+  // Maus zeigt die Richtung an
+  flaeche.addEventListener('mousemove', e => {
+    const r = flaeche.getBoundingClientRect();
+    flaeche.style.cursor = e.clientX - r.left < r.width / 3 ? 'w-resize' : 'e-resize';
+  });
+  // Wischen auf dem Handy: nach links = weiter, nach rechts = zurück
+  let startX = null, startY = null;
+  flaeche.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true });
+  flaeche.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      gewischt = true;
+      setTimeout(() => { gewischt = false; }, 400);
+      geh(dx < 0 ? 1 : -1);
+    }
+  });
   document.getElementById('vor').addEventListener('click', () => geh(1));
   document.getElementById('zurueck').addEventListener('click', () => geh(-1));
   document.addEventListener('keydown', e => {

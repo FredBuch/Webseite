@@ -26,7 +26,7 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
   display: block; width: 100%; padding: 0; border: 0; background: none; cursor: e-resize;
   height: calc(100vh - 190px); height: calc(100svh - 190px); min-height: 280px;
 }
-.bild img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bild img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; } /* Oberkante und Unterkante bleiben immer gleich, nur die Breite passt sich an */
 .zeile {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px;
   padding-top: 14px;
@@ -62,11 +62,17 @@ footer { padding: 24px max(4vw, 16px) 28px; font-size: 13px; color: #888; }
 
 /* Handy */
 @media (max-width: 600px) {
-  header { padding: 14px 16px; }
+  header { padding: 14px 16px; flex-wrap: nowrap; align-items: flex-start; font-size: 14px; }
+  header nav { gap: 12px; }
   main { padding: 0 16px 24px; min-height: calc(100svh - 80px); }
   /* Startseite: Bild etwas kleiner, damit der Text darunter sofort sichtbar ist */
-  .bild { height: auto; min-height: 0; }
-  .bild img { height: auto; max-height: 58svh; }
+  .bild { height: calc(100vh - 190px); height: calc(100svh - 190px); min-height: 200px; touch-action: pan-y; }
+  /* Bild sitzt unten, direkt über dem Text */
+  .bild { display: flex; align-items: flex-end; justify-content: center; }
+  .bild img { width: auto; height: auto; max-width: 100%; max-height: 100%; margin: 0; }
+  .zeile { flex-wrap: nowrap; align-items: baseline; }
+  .zeile .pfeile { flex: none; }
+  #text { margin: 8px 0 0; }
   /* All: 3 x 3 = 9 Kacheln */
   .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
   .kachel span { font-size: 13px; }
@@ -81,5 +87,27 @@ header .rechts { display: flex; flex-direction: column; align-items: flex-end; g
 }
 .sprachen button[aria-pressed="true"] { color: #111; text-decoration: underline; }
 @media (max-width: 600px) {
-  header .rechts { flex-direction: row; align-items: baseline; justify-content: space-between; width: 100%; }
+  header .rechts { gap: 4px; }
+}
+
+/* Kein Rahmen um das große Bild, auch nicht nach dem Anklicken */
+.bild, .bild:focus, .bild:focus-visible, .pfeile button:focus { outline: none; border: 0; box-shadow: none; }
+.bild img { border: 0; }
+
+/* Suche */
+header nav { align-items: center; }
+.lupe { display: inline-flex; align-items: center; padding: 4px 2px; margin: -4px 0; }
+.lupe svg { display: block; }
+.lupe:hover { text-decoration: none; opacity: .6; }
+.suche { margin: 0 0 20px; }
+.suche input {
+  font: inherit; font-size: 16px; width: min(100%, 360px); padding: 6px 0;
+  border: 0; border-bottom: 1px solid #111; border-radius: 0; background: none; color: inherit; outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+#leer, #info-treffer { margin: 0 0 20px; }
+.suche input::-webkit-search-cancel-button { display: none; }
+@media (max-width: 600px) {
+  header { gap: 12px; }
+  header nav { gap: 10px; }
 }

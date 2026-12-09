@@ -15,7 +15,11 @@ const TEXTE = {
   },
   kontakt: { de: "Kontakt", en: "Contact" },
   weiter: { de: "Nächstes Bild", en: "Next image" },
-  zurueck: { de: "Vorheriges Bild", en: "Previous image" }
+  zurueck: { de: "Vorheriges Bild", en: "Previous image" },
+  suchen: { de: "Suchen …", en: "Search …" },
+  lupe: { de: "Suche", en: "Search" },
+  leer: { de: "Nichts gefunden.", en: "Nothing found." },
+  inInfo: { de: "Gefunden auf der Info-Seite →", en: "Found on the Info page →" }
 };
 
 const SPRACHEN = ["en", "de"];
@@ -38,6 +42,9 @@ function wendeSpracheAn() {
   document.documentElement.lang = SPRACHE;
   document.querySelectorAll("[data-t]").forEach(el => {
     el.textContent = uebersetze(TEXTE[el.dataset.t]);
+  });
+  document.querySelectorAll("[data-t-ph]").forEach(el => {
+    el.setAttribute("placeholder", uebersetze(TEXTE[el.dataset.tPh]));
   });
   document.querySelectorAll("[data-t-label]").forEach(el => {
     el.setAttribute("aria-label", uebersetze(TEXTE[el.dataset.tLabel]));
