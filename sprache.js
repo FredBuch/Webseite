@@ -14,6 +14,7 @@ const TEXTE = {
     en: "(Sample text – a few sentences about you go here.)"
   },
   kontakt: { de: "Kontakt", en: "Contact" },
+  foto: { de: "Foto", en: "Photo" },
   weiter: { de: "Nächstes Bild", en: "Next image" },
   zurueck: { de: "Vorheriges Bild", en: "Previous image" },
   suchen: { de: "Suchen …", en: "Search …" },
