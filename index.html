@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frederik Buchmann Design – Industriedesign</title>
-<meta name="claude:search" content="Schlichte Portfolio-Webseite eines Industriedesigners. Auf der Startseite wird ein großes Projektbild nach dem anderen gezeigt, ein Klick führt zum nächsten. Weißer Grund, schwarze Schrift, Navigation zu einer Kachel-Übersicht aller Projekte und einer Info-Seite.">
-<meta name="description" content="Frederik Buchmann ist Industriedesigner. Portfolio mit Projekten, Möbeln, Leuchten und Produkten.">
+<title>Frederik Buchmann Design</title>
+<meta name="description" content="Frederik Buchmann ist Industriedesigner. Alle Projekte: Möbel, Leuchten und Produkte.">
 <link rel="canonical" href="https://frederik-buchmann.de/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Frederik Buchmann", "jobTitle": "Industriedesigner", "url": "https://frederik-buchmann.de/", "brand": {"@type": "Brand", "name": "Frederik Buchmann Design"}}</script>
 <link rel="stylesheet" href="style.css">
@@ -14,23 +13,19 @@
 <header>
   <a href="index.html">Frederik Buchmann Design</a>
   <nav>
-    <a href="uebersicht.html">All</a>
-    <a href="index.html" aria-current="page">Random</a>
+    <a href="index.html" aria-current="page">All</a>
+    <a href="random.html">Random</a>
     <a href="info.html">Info</a>
   </nav>
 </header>
 
 <main>
-  <button class="bild" id="weiter" data-t-label="weiter" aria-label="Nächstes Bild"><img id="foto" alt=""></button>
-  <div class="zeile">
-    <span id="angaben"></span>
-    <span class="pfeile">
-      <button id="zurueck" data-t-label="zurueck" aria-label="Vorheriges Bild">←</button>
-      <span class="grau" id="zahl"></span>
-      <button id="vor" data-t-label="weiter" aria-label="Nächstes Bild">→</button>
-    </span>
+  <div class="suche" id="suchleiste" hidden>
+    <input type="search" id="suchfeld" data-t-ph="suchen" placeholder="Suchen …" autocomplete="off">
   </div>
-  <p class="grau" id="text"></p>
+  <p class="grau" id="leer" data-t="leer" hidden>Nichts gefunden.</p>
+  <p id="info-treffer" hidden><a href="info.html" data-t="inInfo">Gefunden auf der Info-Seite →</a></p>
+  <div class="kacheln" id="kacheln"></div>
 </main>
 
 <footer>
@@ -42,77 +37,40 @@
 <script src="suche.js"></script>
 <script>
 {
-  // Alle Bilder aller Projekte hintereinander
-  const alle = [];
-  PROJEKTE.forEach(p => p.bilder.forEach(b => alle.push({ p, b })));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Für die Suche: klein schreiben, Akzente weg (é → e)
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const alleTexte = w => (w && typeof w === 'object') ? Object.values(w).join(' ') : (w || '');
+  const feld = document.getElementById('suchfeld');
 
-  // Zufällige Reihenfolge, bei jedem Klick auf "Random" neu gemischt
-  const folge = alle.map((_, i) => i);
-  for (let i = folge.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [folge[i], folge[j]] = [folge[j], folge[i]];
-  }
-  let pos = 0;
-  const nr = () => folge[pos];
-  const zeige = () => {
-    const { p, b } = alle[nr()];
-    document.getElementById('foto').src = 'bilder/' + b;
-    document.getElementById('foto').alt = uebersetze(p.titel);
-    document.getElementById('angaben').textContent =
-      [uebersetze(p.titel), p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ');
-    document.getElementById('text').textContent = uebersetze(p.text);
-    document.getElementById('zahl').textContent = (pos + 1) + ' / ' + alle.length;
-  };
-  const geh = schritt => {
-    pos = (pos + schritt + folge.length) % folge.length;
-    history.replaceState(null, '', '#' + (nr() + 1));
-    zeige();
-  };
-  // Kommt man von einer Kachel (z. B. index.html#4), startet es mit diesem Bild
-  const ausAdresse = () => {
-    const n = parseInt(location.hash.slice(1), 10);
-    if (n >= 1 && n <= alle.length) pos = folge.indexOf(n - 1);
-    zeige();
+  const zeichne = () => {
+    const q = norm(feld.value.trim());
+    let treffer = 0;
+    const html = PROJEKTE.map(p => {
+      const inhalt = norm([alleTexte(p.titel), p.jahr, p.client, alleTexte(p.text)].join(' '));
+      if (q && !q.split(/\s+/).every(w => inhalt.includes(w))) return '';
+      treffer++;
+      return '<a class="kachel" href="projekt.html#' + encodeURIComponent(p.slug) + '">' +
+          '<img src="bilder/' + esc(p.bilder[0]) + '" alt="' + esc(uebersetze(p.titel)) + '" loading="lazy">' +
+          '<span>' + esc(uebersetze(p.titel)) + '<br><span class="grau">' +
+            esc([p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ')) +
+          '</span></span>' +
+        '</a>';
+    }).join('');
+    document.getElementById('kacheln').innerHTML = html;
+    // Info-Seite mitdurchsuchen
+    const info = norm(['Frederik Buchmann', alleTexte(TEXTE.ueber), 'kontakt contact kontakt@frederik-buchmann.de'].join(' '));
+    const inInfo = !!q && q.split(/\s+/).every(w => info.includes(w));
+    document.getElementById('info-treffer').hidden = !inInfo;
+    document.getElementById('leer').hidden = !q || treffer > 0 || inInfo;
   };
 
-  // Klick/Tippen: linkes Drittel = zurück, sonst = weiter
-  const flaeche = document.getElementById('weiter');
-  let gewischt = false;
-  flaeche.addEventListener('click', e => {
-    if (gewischt) { gewischt = false; return; }
-    const r = flaeche.getBoundingClientRect();
-    geh(e.clientX && e.clientX - r.left < r.width / 3 ? -1 : 1);
-  });
-  // Maus zeigt die Richtung an
-  flaeche.addEventListener('mousemove', e => {
-    const r = flaeche.getBoundingClientRect();
-    flaeche.style.cursor = e.clientX - r.left < r.width / 3 ? 'w-resize' : 'e-resize';
-  });
-  // Wischen auf dem Handy: nach links = weiter, nach rechts = zurück
-  let startX = null, startY = null;
-  flaeche.addEventListener('touchstart', e => {
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-  }, { passive: true });
-  flaeche.addEventListener('touchend', e => {
-    if (startX === null) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    startX = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      gewischt = true;
-      setTimeout(() => { gewischt = false; }, 400);
-      geh(dx < 0 ? 1 : -1);
-    }
-  });
-  document.getElementById('vor').addEventListener('click', () => geh(1));
-  document.getElementById('zurueck').addEventListener('click', () => geh(-1));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') geh(1);
-    if (e.key === 'ArrowLeft') geh(-1);
-  });
-  window.addEventListener('hashchange', ausAdresse);
-  document.addEventListener('sprache', zeige);
-  ausAdresse();
+  feld.addEventListener('input', zeichne);
+  feld.addEventListener('keydown', e => { if (e.key === 'Escape') { feld.value = ''; zeichne(); } });
+  document.addEventListener('suche', zeichne);
+  document.addEventListener('sprache', zeichne);
+  if (location.hash === '#suche') { document.getElementById("suchleiste").hidden = false; feld.focus({ preventScroll: true }); }
+  zeichne();
 }
 </script>
 </body>

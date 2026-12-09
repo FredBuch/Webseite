@@ -10,8 +10,8 @@
 <header>
   <a href="index.html">Frederik Buchmann Design</a>
   <nav>
-    <a href="uebersicht.html" aria-current="page">All</a>
-    <a href="index.html">Random</a>
+    <a href="index.html" aria-current="page">All</a>
+    <a href="random.html">Random</a>
     <a href="info.html">Info</a>
   </nav>
 </header>
@@ -60,7 +60,7 @@
   const ausAdresse = () => {
     const slug = decodeURIComponent(location.hash.slice(1));
     projekt = PROJEKTE.find(p => p.slug === slug);
-    if (!projekt) { location.replace('uebersicht.html'); return; }
+    if (!projekt) { location.replace('index.html'); return; }
     pos = 0;
     zeige();
   };

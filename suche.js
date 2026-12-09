@@ -1,13 +1,13 @@
 // ============================================================
 //  SUCHE: Lupe links neben "All".
-//  Auf der Seite "All" öffnet sie das Suchfeld,
+//  Auf der Startseite "All" öffnet sie das Suchfeld,
 //  auf allen anderen Seiten springt sie dorthin.
 // ============================================================
 {
   const nav = document.querySelector("header nav");
   if (nav) {
     const lupe = document.createElement("a");
-    lupe.href = "uebersicht.html#suche";
+    lupe.href = "index.html#suche";
     lupe.className = "lupe";
     lupe.dataset.tLabel = "lupe";
     lupe.setAttribute("aria-label", "Suche");
