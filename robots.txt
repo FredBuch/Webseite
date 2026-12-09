@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frederik-buchmann.de/sitemap.xml
