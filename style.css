@@ -66,9 +66,11 @@ footer { padding: 24px max(4vw, 16px) 28px; font-size: 13px; color: #888; }
   header nav { gap: 12px; }
   main { padding: 0 16px 24px; min-height: calc(100svh - 80px); }
   /* Startseite: Bild etwas kleiner, damit der Text darunter sofort sichtbar ist */
-  .bild { height: calc(100vh - 190px); height: calc(100svh - 190px); min-height: 200px; touch-action: pan-y; }
-  /* Bild sitzt unten, direkt über dem Text */
-  .bild { display: flex; align-items: flex-end; justify-content: center; }
+  /* Bildfläche genau in der Bildschirmmitte: 110px oben (Kopfzeile + Abstand), 110px unten (Text) */
+  header { height: 70px; box-sizing: border-box; }
+  .bild { margin-top: 40px; height: calc(100vh - 220px); height: calc(100svh - 220px); min-height: 200px; touch-action: pan-y; }
+  /* Bild sitzt mittig in der Bildfläche, egal ob hoch oder quer */
+  .bild { display: flex; align-items: center; justify-content: center; }
   .bild img { width: auto; height: auto; max-width: 100%; max-height: 100%; margin: 0; }
   .zeile { flex-wrap: nowrap; align-items: baseline; }
   .zeile .pfeile { flex: none; }
