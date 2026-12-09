@@ -21,23 +21,24 @@
 </header>
 
 <main>
-  <button class="bild" id="weiter" aria-label="Nächstes Bild"><img id="foto" alt=""></button>
+  <button class="bild" id="weiter" data-t-label="weiter" aria-label="Nächstes Bild"><img id="foto" alt=""></button>
   <div class="zeile">
     <span id="angaben"></span>
     <span class="pfeile">
-      <button id="zurueck" aria-label="Vorheriges Bild">←</button>
+      <button id="zurueck" data-t-label="zurueck" aria-label="Vorheriges Bild">←</button>
       <span class="grau" id="zahl"></span>
-      <button id="vor" aria-label="Nächstes Bild">→</button>
+      <button id="vor" data-t-label="weiter" aria-label="Nächstes Bild">→</button>
     </span>
   </div>
   <p class="grau" id="text"></p>
 </main>
 
 <footer>
-  <a href="impressum.html">Impressum</a>
+  <a href="impressum.html" data-t="impressum">Impressum</a>
 </footer>
 
 <script src="projekte.js"></script>
+<script src="sprache.js"></script>
 <script>
 {
   // Alle Bilder aller Projekte hintereinander
@@ -55,10 +56,10 @@
   const zeige = () => {
     const { p, b } = alle[nr()];
     document.getElementById('foto').src = 'bilder/' + b;
-    document.getElementById('foto').alt = p.titel;
+    document.getElementById('foto').alt = uebersetze(p.titel);
     document.getElementById('angaben').textContent =
-      [p.titel, p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ');
-    document.getElementById('text').textContent = p.text;
+      [uebersetze(p.titel), p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ');
+    document.getElementById('text').textContent = uebersetze(p.text);
     document.getElementById('zahl').textContent = (pos + 1) + ' / ' + alle.length;
   };
   const geh = schritt => {
@@ -81,6 +82,7 @@
     if (e.key === 'ArrowLeft') geh(-1);
   });
   window.addEventListener('hashchange', ausAdresse);
+  document.addEventListener('sprache', zeige);
   ausAdresse();
 }
 </script>
