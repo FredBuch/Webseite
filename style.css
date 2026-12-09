@@ -45,7 +45,7 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
 }
 @media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kachel img {
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #eee;
+  width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #eee; /* Kacheln im Hochformat (2:3 wie die Kamera) */
 }
 .kachel span { display: block; padding-top: 6px; font-size: 14px; line-height: 1.35; }
 .kachel span span { display: inline; padding: 0; font-size: 13px; }
@@ -53,7 +53,7 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
 .kachel:hover img { opacity: .85; }
 
 /* Info */
-.info { max-width: 760px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: start; }
+.info { max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: start; align-content: start; }
 .info h2 { font-size: inherit; font-weight: normal; color: #888; margin: 28px 0 4px; }
 .info p { margin: 0 0 10px; }
 
@@ -115,7 +115,8 @@ header nav { align-items: center; }
 }
 
 /* Porträt auf der Info-Seite */
-.portrait-box { margin: 0; width: 160px; }
+.portrait-box { margin: 0; width: 340px; }
 .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #eee; }
-.portrait-box figcaption { font-size: 13px; padding-top: 6px; }
-@media (max-width: 600px) { .info { gap: 16px; } .portrait-box { width: 110px; } }
+.portrait-box figcaption { font-size: 11px; padding-top: 5px; }
+@media (max-width: 800px) { .portrait-box { width: 260px; } }
+@media (max-width: 600px) { .info { grid-template-columns: minmax(0, 1fr); gap: 28px; } .portrait-box { width: 100%; } }

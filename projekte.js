@@ -9,6 +9,16 @@
 
 const PROJEKTE = [
   {
+    titel: "Tischleuchte",
+    jahr: "2026",
+    client: "",
+    text: {
+      de: "Tischleuchte aus Massivholz mit gebogenem Furnierschirm.",
+      en: "Table lamp in solid wood with a bent veneer shade."
+    },
+    bilder: ["tischleuchte-1.jpg", "tischleuchte-2.jpg", "tischleuchte-3.jpg"]
+  },
+  {
     titel: "Hocker",
     jahr: "2026",
     client: "Beispielkunde",
