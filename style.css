@@ -128,3 +128,9 @@ header nav { align-items: center; }
 .portrait-box figcaption { font-size: 11px; padding-top: 5px; }
 @media (max-width: 800px) { .portrait-box { width: 260px; } }
 @media (max-width: 600px) { .info { grid-template-columns: minmax(0, 1fr); gap: 28px; } .portrait-box { width: 100%; } }
+
+/* Pfeile im selben Grau wie die Zahl, genau auf deren Mitte */
+.pfeile { align-items: center; color: #888; }
+.pfeile button { display: inline-flex; align-items: center; color: #888; padding: 6px 2px; margin: -6px 0; }
+.pfeile button svg { display: block; }
+.pfeile button:hover { color: #111; }
