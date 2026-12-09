@@ -19,7 +19,7 @@ header {
 header nav { display: flex; gap: 20px; }
 header nav a[aria-current] { text-decoration: underline; }
 
-main { padding: 0 max(4vw, 16px) 40px; }
+main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); } /* Impressum erst nach kurzem Scrollen */
 
 /* Startseite: ein Bild nach dem anderen */
 .bild {
@@ -41,7 +41,7 @@ main { padding: 0 max(4vw, 16px) 40px; }
 /* Übersicht: Kacheln */
 .kacheln {
   display: grid; gap: 28px 20px;
-  grid-template-columns: repeat(6, minmax(0, 1fr)); /* Desktop: 6 x 2 = 12 Projekte */
+  grid-template-columns: repeat(5, minmax(0, 1fr)); /* Desktop: 5 pro Reihe */
 }
 @media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kachel img {
@@ -63,7 +63,7 @@ footer { padding: 24px max(4vw, 16px) 28px; font-size: 13px; color: #888; }
 /* Handy */
 @media (max-width: 600px) {
   header { padding: 14px 16px; }
-  main { padding: 0 16px 24px; }
+  main { padding: 0 16px 24px; min-height: calc(100svh - 80px); }
   /* Startseite: Bild etwas kleiner, damit der Text darunter sofort sichtbar ist */
   .bild { height: auto; min-height: 0; }
   .bild img { height: auto; max-height: 58svh; }

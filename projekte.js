@@ -48,5 +48,68 @@ const PROJEKTE = [
     client: "Beispielkunde",
     text: "Wanduhr aus Beton.",
     bilder: ["uhr-1.jpg", "uhr-2.jpg", "uhr-3.jpg"]
+  },
+  {
+    titel: "Vase",
+    jahr: "2023",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["hocker-1.jpg"]
+  },
+  {
+    titel: "Tisch",
+    jahr: "2023",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["leuchte-2.jpg"]
+  },
+  {
+    titel: "Spiegel",
+    jahr: "2022",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["kanne-3.jpg"]
+  },
+  {
+    titel: "Garderobe",
+    jahr: "2022",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["regal-1.jpg"]
+  },
+  {
+    titel: "Bank",
+    jahr: "2022",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["stuhl-2.jpg"]
+  },
+  {
+    titel: "Lautsprecher",
+    jahr: "2021",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["uhr-3.jpg"]
+  },
+  {
+    titel: "Schale",
+    jahr: "2021",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["hocker-1.jpg"]
+  },
+  {
+    titel: "Kerzenhalter",
+    jahr: "2020",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["leuchte-2.jpg"]
+  },
+  {
+    titel: "Bürste",
+    jahr: "2020",
+    client: "Beispielkunde",
+    text: "Beispielprojekt.",
+    bilder: ["kanne-3.jpg"]
   }
 ];
