@@ -45,7 +45,7 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
 }
 @media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; } }
 .kachel img {
-  width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #eee; /* Kacheln im Hochformat (2:3 wie die Kamera) */
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #eee; /* Kacheln im Hochformat 4:5 */
 }
 .kachel span { display: block; padding-top: 6px; font-size: 14px; line-height: 1.35; }
 .kachel span span { display: inline; padding: 0; font-size: 13px; }
@@ -68,10 +68,16 @@ footer { padding: 24px max(4vw, 16px) 28px; font-size: 13px; color: #888; }
   /* Startseite: Bild etwas kleiner, damit der Text darunter sofort sichtbar ist */
   /* Bildfläche genau in der Bildschirmmitte: 110px oben (Kopfzeile + Abstand), 110px unten (Text) */
   header { height: 70px; box-sizing: border-box; }
-  .bild { margin-top: 40px; height: calc(100vh - 220px); height: calc(100svh - 220px); min-height: 200px; touch-action: pan-y; }
+  /* Bildfläche so breit wie der Text (links und rechts bündig), Höhe = Hochformat 4:5,
+     mittig auf dem Bildschirm; auf kleinen Handys begrenzt durch die Bildschirmhöhe */
+  :root { --bh: min(calc((100vw - 32px) * 1.25), calc(100vh - 220px)); }
+  @supports (height: 100svh) { :root { --bh: min(calc((100vw - 32px) * 1.25), calc(100svh - 220px)); } }
+  .bild { height: var(--bh); margin-top: max(12px, calc((100vh - var(--bh)) / 2 - 70px)); min-height: 200px; touch-action: pan-y; }
+  @supports (height: 100svh) { .bild { margin-top: max(12px, calc((100svh - var(--bh)) / 2 - 70px)); } }
   /* Bild sitzt mittig in der Bildfläche, egal ob hoch oder quer */
   .bild { display: flex; align-items: center; justify-content: center; }
   .bild img { width: auto; height: auto; max-width: 100%; max-height: 100%; margin: 0; }
+  .bild img.hoch { height: 100%; width: auto; max-width: 100%; }
   .zeile { flex-wrap: nowrap; align-items: baseline; }
   .zeile .pfeile { flex: none; }
   #text { margin: 8px 0 0; }
@@ -95,6 +101,8 @@ header .rechts { display: flex; flex-direction: column; align-items: flex-end; g
 /* Kein Rahmen um das große Bild, auch nicht nach dem Anklicken */
 .bild, .bild:focus, .bild:focus-visible, .pfeile button:focus { outline: none; border: 0; box-shadow: none; }
 .bild img { border: 0; }
+/* Hochformat-Bilder etwas weniger hoch: als 4:5 gezeigt (oben und unten minimal beschnitten) */
+.bild img.hoch { aspect-ratio: 4 / 5; object-fit: cover; }
 
 /* Suche */
 header nav { align-items: center; }

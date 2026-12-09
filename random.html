@@ -73,6 +73,10 @@
     zeige();
   };
 
+  // Hochformat erkennen (für das 4:5-Format)
+  const foto = document.getElementById('foto');
+  foto.addEventListener('load', () => foto.classList.toggle('hoch', foto.naturalHeight > foto.naturalWidth * 1.05));
+
   // Klick/Tippen: linkes Drittel = zurück, sonst = weiter
   const flaeche = document.getElementById('weiter');
   let gewischt = false;
