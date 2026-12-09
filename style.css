@@ -40,10 +40,10 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
 
 /* Übersicht: Kacheln */
 .kacheln {
-  display: grid; gap: 28px 20px;
-  grid-template-columns: repeat(5, minmax(0, 1fr)); /* Desktop: 5 pro Reihe */
+  display: grid; gap: 48px 36px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* Desktop: 4 pro Reihe, Hochformat */
 }
-@media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; } }
 .kachel img {
   width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #eee; /* Kacheln im Hochformat (2:3 wie die Kamera) */
 }
