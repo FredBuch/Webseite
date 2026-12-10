@@ -4,6 +4,8 @@
 //  Liste der Bilder.
 //  Kein Client? Dann einfach  client: ""  schreiben – auf der Seite
 //  steht dann „Free to edit“.
+//  kachelTitel: "…"  = kürzerer Name nur unter der Kachel (kann fehlen).
+//  clientLink: "https://…"  = der Kundenname wird zum Link (kann fehlen).
 //  foto: "Name"  = Fotonachweis klein unter den Bildern (kann fehlen).
 //  Die Bilder legst du in den Ordner "bilder".
 //  Reihenfolge hier = Reihenfolge auf der Webseite.
@@ -28,6 +30,18 @@ const PROJEKTE = [
     foto: "Noel Richter",
     text: { de: "", en: "" },
     bilder: ["marcel-2.jpg", "marcel-1.jpg", "marcel-3.jpg", "marcel-4.jpg", "marcel-5.jpg"]
+  },
+  {
+    titel: "Strandad Floor and Table Lamp",
+    kachelTitel: "Strandad Lamps",
+    jahr: "2025",
+    client: "IKEA",
+    clientLink: "https://www.ikea.com/de/de/p/strandad-standleuchte-weiss-schwarz-30566737/",
+    text: {
+      de: "Ultraflach verpackbare Papierleuchte mit einer Konstruktion aus Metalldraht. Als Steh- und als Tischleuchte erhältlich.",
+      en: "Ultra-flat-pack paper lamp with a metal wire construction. Available as a floor and a table version."
+    },
+    bilder: ["strandad-2.jpg", "strandad-1.jpg", "strandad-3.jpg", "strandad-4.jpg"]
   },
   {
     titel: "Hocker",

@@ -7,12 +7,12 @@ const TEXTE = {
   impressum: { de: "Impressum", en: "Legal Note" },
   rechte: { de: "© 2026 Frederik Buchmann – Alle Rechte vorbehalten", en: "© 2026 Frederik Buchmann – All Rights Reserved" },
   ueber1: {
-    de: "Frederik Buchmann ist Industriedesigner aus München.",
-    en: "Frederik Buchmann is an industrial designer based in Munich."
+    de: "Frederik Buchmann ist ein französisch-deutscher Industriedesigner mit Sitz in München.",
+    en: "Frederik Buchmann is a French-German industrial designer based in Munich."
   },
   ueber2: {
-    de: "Nach seinem Studium an der ECAL in Lausanne sammelte er Erfahrung in verschiedenen Designstudios, darunter als Designer bei IKEA in Älmhult, Schweden. Seit 2023 leitet er sein eigenes Studio in München, wo er an einer Vielzahl von Projekten arbeitet.",
-    en: "After studying at ECAL in Lausanne, he gained experience at various design studios, including as a designer at IKEA in Älmhult, Sweden. Since 2023 he has been running his own studio in Munich, where he works on a wide range of projects."
+    de: "Nach seinem Studium an der ECAL in Lausanne sammelte er Erfahrung in verschiedenen Designstudios, darunter als Designer bei IKEA in Älmhult, Schweden. Seit 2023 leitet er sein eigenes Studio in München, wo er an einer Vielzahl von Projekten arbeitet – von Möbeln und Leuchten über Raum- und Setdesign bis hin zu privaten Auftragsarbeiten.",
+    en: "After studying at ECAL in Lausanne, he gained experience at various design studios, including as a designer at IKEA in Älmhult, Sweden. Since 2023 he has been running his own studio in Munich, where he works on a wide range of projects – from furniture and lighting to spatial and set design and private commissions."
   },
   ueber3: {
     de: "Seine Arbeit ist vielfältig und umfasst sowohl private Aufträge als auch Kooperationen mit Unternehmen sowie selbst initiierte Projekte in Zusammenarbeit mit Galerien. Einfache und ehrliche Formen und Materialien sind ein zentrales Merkmal seiner Arbeit.",
@@ -101,4 +101,19 @@ function wendeSpracheAn() {
 function projektZeile(p, mitTitel = true) {
   const kunde = uebersetze(TEXTE.kunde) + ": " + (p.client ? p.client : uebersetze(TEXTE.ohneKunde));
   return [mitTitel ? uebersetze(p.titel) : "", p.jahr, kunde].filter(Boolean).join(" – ");
+}
+
+// Dieselbe Zeile, aber der Kundenname als Link (wenn clientLink gesetzt ist)
+function zeigeProjektZeile(el, p) {
+  el.textContent = "";
+  const teile = [uebersetze(p.titel), p.jahr].filter(Boolean).join(" – ");
+  el.append(teile + " – " + uebersetze(TEXTE.kunde) + ": ");
+  if (p.client && p.clientLink) {
+    const a = document.createElement("a");
+    a.href = p.clientLink; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = p.client; a.className = "kundenlink";
+    el.append(a);
+  } else {
+    el.append(p.client ? p.client : uebersetze(TEXTE.ohneKunde));
+  }
 }

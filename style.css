@@ -203,3 +203,5 @@ header nav { align-items: center; }
 .kachel, .kachel * { cursor: var(--zeiger-plus); }
 .bild { cursor: var(--zeiger-rechts); }
 .bild.nach-links { cursor: var(--zeiger-links); }
+.kundenlink { text-decoration: underline; text-underline-offset: 3px; }
+.kundenlink:hover { color: #888; }

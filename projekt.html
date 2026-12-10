@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projekt – Frederik Buchmann Design</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261210-5">
 </head>
 <body>
 <header>
@@ -36,9 +36,9 @@
   <a href="impressum.html" data-t="impressum">Impressum</a>
 </footer>
 
-<script src="projekte.js"></script>
-<script src="sprache.js"></script>
-<script src="suche.js"></script>
+<script src="projekte.js?v=20261210-5"></script>
+<script src="sprache.js?v=20261210-5"></script>
+<script src="suche.js?v=20261210-5"></script>
 <script>
 {
   // Das Projekt aus der Adresse holen (z. B. projekt.html#tischleuchte)
@@ -48,8 +48,7 @@
     const p = projekt, b = p.bilder[pos];
     document.getElementById('foto').src = 'bilder/' + b;
     document.getElementById('foto').alt = uebersetze(p.titel);
-    document.getElementById('angaben').textContent =
-      projektZeile(p);
+    zeigeProjektZeile(document.getElementById('angaben'), p);
     document.getElementById('text').textContent = uebersetze(p.text);
     document.getElementById('credit').textContent = p.foto ? uebersetze(TEXTE.foto) + ': ' + p.foto : '';
     document.getElementById('zahl').textContent = (pos + 1) + ' / ' + p.bilder.length;
@@ -77,7 +76,9 @@
     credit.style.paddingLeft = Math.max(0, foto.getBoundingClientRect().left - credit.getBoundingClientRect().left) + 'px';
   };
   foto.addEventListener('load', () => {
-    foto.classList.toggle('hoch', foto.naturalHeight > foto.naturalWidth * 1.05);
+    // 4:5-Zuschnitt nur bei normalen Hochformaten; sehr schmale Bilder (z. B. Stehleuchte) bleiben ganz
+    const v = foto.naturalWidth / foto.naturalHeight;
+    foto.classList.toggle('hoch', v < 0.95 && v >= 0.6);
     requestAnimationFrame(richteAus);
   });
   window.addEventListener('resize', richteAus);
