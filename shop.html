@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop – Frederik Buchmann Design</title>
+<meta name="description" content="Shop von Frederik Buchmann Design: Leuchten und Objekte, handgemacht in München.">
+<link rel="canonical" href="https://frederik-buchmann.de/shop.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">Frederik Buchmann Design</a>
+  <nav>
+    <a href="index.html">All</a>
+    <a href="random.html">Random</a>
+    <a href="info.html">Info</a>
+    <a href="shop.html" aria-current="page">Shop</a>
+  </nav>
+</header>
+
+<main>
+  <div class="kacheln" id="kacheln"></div>
+</main>
+
+<footer>
+  <span data-t="rechte">© 2026 Frederik Buchmann – Alle Rechte vorbehalten</span>
+  <a href="impressum.html" data-t="impressum">Impressum</a>
+</footer>
+
+<script src="shop.js"></script>
+<script src="sprache.js"></script>
+<script src="suche.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const zeichne = () => {
+    document.getElementById('kacheln').innerHTML = SHOP.map(p =>
+      '<a class="kachel" href="artikel.html#' + encodeURIComponent(p.slug) + '">' +
+        '<img src="bilder/' + esc(p.bilder[0]) + '" alt="' + esc(uebersetze(p.titel)) + '" loading="lazy">' +
+        '<span>' + esc(uebersetze(p.titel)) + '<br><span class="grau">' +
+          esc(p.preis || uebersetze(TEXTE.preisAnfrage)) +
+        '</span></span>' +
+      '</a>'
+    ).join('');
+  };
+  zeichne();
+  document.addEventListener('sprache', zeichne);
+}
+</script>
+</body>
+</html>

@@ -143,3 +143,38 @@ header nav { align-items: center; }
 .info .info-text p { margin: 0 0 1.3em; }
 .info-seite .kontakt { line-height: 1.9; }
 .info-text a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Fotonachweis unter dem Bild, klein und grau, bündig mit dem Bild */
+.credit { font-size: 11px; margin: 5px 0 0; min-height: 1.4em; }
+
+/* Info-Seite: Text + Kontakt oben links, Porträt rechts, Pizza Fred unten links */
+.info {
+  grid-template-columns: minmax(0, 640px) 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "text bild" "kontakt bild" ". bild" "pizza bild";
+  column-gap: 40px; row-gap: 0;
+}
+.info-text { grid-area: text; }
+.info-kontakt { grid-area: kontakt; }
+.info-kontakt .kontakt { margin: 0; line-height: 1.9; }
+.info-seite { grid-area: bild; align-self: start; }
+.info-pizza { grid-area: pizza; padding-top: 56px; }
+.info-pizza p { margin: 0 0 1.3em; }
+.info-pizza p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .info { grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
+          grid-template-areas: "text" "kontakt" "bild" "pizza"; row-gap: 28px; }
+  .info-pizza { padding-top: 12px; }
+}
+
+/* Shop: Kaufen / Anfragen */
+.kauf { margin: 18px 0 0; }
+.knopf { display: inline-block; padding: 9px 22px; border: 1px solid #111; color: #111; }
+.knopf:hover { background: #111; color: #fff; text-decoration: none; }
+/* Handy: Name und Navigation (mit Shop) in einer Zeile */
+@media (max-width: 600px) {
+  header { gap: 10px; font-size: 13.5px; }
+  header nav { gap: 9px; }
+  header > a:first-child { white-space: nowrap; }
+}
+@media (max-width: 400px) { header { font-size: 12.5px; gap: 8px; } header nav { gap: 8px; } }

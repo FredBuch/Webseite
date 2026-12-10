@@ -15,11 +15,13 @@
     <a href="index.html">All</a>
     <a href="random.html" aria-current="page">Random</a>
     <a href="info.html">Info</a>
+    <a href="shop.html">Shop</a>
   </nav>
 </header>
 
 <main>
   <button class="bild" id="weiter" data-t-label="weiter" aria-label="Nächstes Bild"><img id="foto" alt=""></button>
+  <p class="credit grau" id="credit"></p>
   <div class="zeile">
     <span id="angaben"></span>
     <span class="pfeile">
@@ -60,6 +62,7 @@
     document.getElementById('angaben').textContent =
       projektZeile(p);
     document.getElementById('text').textContent = uebersetze(p.text);
+    document.getElementById('credit').textContent = p.foto ? uebersetze(TEXTE.foto) + ': ' + p.foto : '';
     document.getElementById('zahl').textContent = (pos + 1) + ' / ' + alle.length;
   };
   const geh = schritt => {
@@ -76,7 +79,16 @@
 
   // Hochformat erkennen (für das 4:5-Format)
   const foto = document.getElementById('foto');
-  foto.addEventListener('load', () => foto.classList.toggle('hoch', foto.naturalHeight > foto.naturalWidth * 1.05));
+  // Fotonachweis genau an der linken Bildkante ausrichten
+  const credit = document.getElementById('credit');
+  const richteAus = () => {
+    credit.style.paddingLeft = Math.max(0, foto.getBoundingClientRect().left - credit.getBoundingClientRect().left) + 'px';
+  };
+  foto.addEventListener('load', () => {
+    foto.classList.toggle('hoch', foto.naturalHeight > foto.naturalWidth * 1.05);
+    requestAnimationFrame(richteAus);
+  });
+  window.addEventListener('resize', richteAus);
 
   // Klick/Tippen: linkes Drittel = zurück, sonst = weiter
   const flaeche = document.getElementById('weiter');
