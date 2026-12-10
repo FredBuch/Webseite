@@ -101,7 +101,7 @@
   // Maus zeigt die Richtung an
   flaeche.addEventListener('mousemove', e => {
     const r = flaeche.getBoundingClientRect();
-    flaeche.style.cursor = e.clientX - r.left < r.width / 3 ? 'w-resize' : 'e-resize';
+    flaeche.classList.toggle('nach-links', e.clientX - r.left < r.width / 3);
   });
   // Wischen auf dem Handy: nach links = weiter, nach rechts = zurück
   let startX = null, startY = null;

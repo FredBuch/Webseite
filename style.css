@@ -186,7 +186,20 @@ header nav { align-items: center; }
 .kachel.gross { z-index: 2; }
 
 /* Desktop: Kacheln nie so groß, dass weniger als 2 ganze Reihen auf den Bildschirm passen */
+/* Die Kacheln bleiben links und rechts bündig mit dem Rand; übriger Platz geht in die Abstände */
 @media (min-width: 1001px) {
-  .kacheln { max-width: calc((100vh - 250px) / 2 * 0.8 * 5 + 144px); }
-  @supports (height: 100svh) { .kacheln { max-width: calc((100svh - 250px) / 2 * 0.8 * 5 + 144px); } }
+  .kacheln { grid-template-columns: repeat(5, min(calc((100% - 144px) / 5), calc((100vh - 250px) / 2 * 0.8))); justify-content: space-between; }
+  @supports (height: 100svh) {
+    .kacheln { grid-template-columns: repeat(5, min(calc((100% - 144px) / 5), calc((100svh - 250px) / 2 * 0.8))); }
+  }
 }
+
+/* Eigene Mauszeiger: Kreis mit Plus über den Kacheln, Kreis mit Pfeil über den großen Bildern */
+:root {
+  --zeiger-plus: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2214%22%20fill%3D%22white%22%20fill-opacity%3D%22.85%22%20stroke%3D%22black%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M18%2011v14M11%2018h14%22%20stroke%3D%22black%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 18 18, pointer;
+  --zeiger-links: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2214%22%20fill%3D%22white%22%20fill-opacity%3D%22.85%22%20stroke%3D%22black%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M25%2018H11.5M15.5%2014l-4%204%204%204%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 18 18, w-resize;
+  --zeiger-rechts: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2214%22%20fill%3D%22white%22%20fill-opacity%3D%22.85%22%20stroke%3D%22black%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M11%2018h13.5M20.5%2014l4%204-4%204%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 18 18, e-resize;
+}
+.kachel, .kachel * { cursor: var(--zeiger-plus); }
+.bild { cursor: var(--zeiger-rechts); }
+.bild.nach-links { cursor: var(--zeiger-links); }
