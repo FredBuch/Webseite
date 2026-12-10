@@ -29,6 +29,7 @@
 </main>
 
 <footer>
+  <span data-t="rechte">© 2026 Frederik Buchmann – Alle Rechte vorbehalten</span>
   <a href="impressum.html" data-t="impressum">Impressum</a>
 </footer>
 
@@ -53,13 +54,13 @@
       return '<a class="kachel" href="projekt.html#' + encodeURIComponent(p.slug) + '">' +
           '<img src="bilder/' + esc(p.bilder[0]) + '" alt="' + esc(uebersetze(p.titel)) + '" loading="lazy">' +
           '<span>' + esc(uebersetze(p.titel)) + '<br><span class="grau">' +
-            esc([p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ')) +
+            esc(projektZeile(p, false)) +
           '</span></span>' +
         '</a>';
     }).join('');
     document.getElementById('kacheln').innerHTML = html;
     // Info-Seite mitdurchsuchen
-    const info = norm(['Frederik Buchmann', alleTexte(TEXTE.ueber), 'kontakt contact kontakt@frederik-buchmann.de'].join(' '));
+    const info = norm(['Frederik Buchmann', alleTexte(TEXTE.ueber1), alleTexte(TEXTE.ueber2), alleTexte(TEXTE.ueber3), alleTexte(TEXTE.ueber4), alleTexte(TEXTE.ueber5), 'kontakt contact contact@fredpizzaservices.de'].join(' '));
     const inInfo = !!q && q.split(/\s+/).every(w => info.includes(w));
     document.getElementById('info-treffer').hidden = !inInfo;
     document.getElementById('leer').hidden = !q || treffer > 0 || inInfo;

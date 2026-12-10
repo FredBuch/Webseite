@@ -2,21 +2,29 @@
 //  HIER TRÄGST DU DEINE PROJEKTE EIN
 //  Jedes Projekt: Titel, Jahr, Client, kurzer Text (Deutsch und Englisch),
 //  Liste der Bilder.
-//  Kein Client? Dann einfach  client: ""  schreiben.
+//  Kein Client? Dann einfach  client: ""  schreiben – auf der Seite
+//  steht dann „Free to edit“.
 //  Die Bilder legst du in den Ordner "bilder".
 //  Reihenfolge hier = Reihenfolge auf der Webseite.
 // ============================================================
 
 const PROJEKTE = [
   {
-    titel: "Tischleuchte",
+    titel: "Veneer Lamp",
     jahr: "2026",
     client: "",
     text: {
-      de: "Tischleuchte aus Massivholz mit gebogenem Furnierschirm.",
-      en: "Table lamp in solid wood with a bent veneer shade."
+      de: "Veneer Lamp oder Furnier Lampe steht immer unter Spannung. Nicht nur wegen des Stroms, vielmehr wegen des Eschenfurnierblatts, das in zwei schmale Nuten eingelassen ist und mit Spannung den Lampenschirm formt. Die Maserung des dünnen Holzes ist bei jeder Lampe einzigartig und lässt das Licht sanft durchscheinen. Rückwand und Sockel bestehen aus massivem bayerischen Eschenholz und dienen zunächst nur als tragende Struktur – auch wenn das Licht die Schönheit des Holzes auf dem Sockel zur Geltung bringt. Handgemacht in München.",
+      en: "The Veneer Lamp is always under tension. Not just because of the electricity, but mostly because of the thin sheet of ash veneer, slotted into two narrow grooves and bent under tension to form the shade. Every piece has a unique grain that lets the light glow softly through. The back and base are made of solid Bavarian ash – serving merely as structural support, even if the light still brings out the beauty of the wood on the base. Handmade in Munich."
     },
-    bilder: ["tischleuchte-1.jpg", "tischleuchte-2.jpg", "tischleuchte-3.jpg"]
+    bilder: ["tischleuchte-1.jpg", "tischleuchte-2.jpg", "tischleuchte-3.jpg", "tischleuchte-4.jpg"]
+  },
+  {
+    titel: "Marcel",
+    jahr: "2026",
+    client: "",
+    text: { de: "", en: "" },
+    bilder: ["marcel-2.jpg", "marcel-1.jpg", "marcel-3.jpg", "marcel-4.jpg", "marcel-5.jpg"]
   },
   {
     titel: "Hocker",

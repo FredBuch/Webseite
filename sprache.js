@@ -4,17 +4,32 @@
 // ============================================================
 
 const TEXTE = {
-  impressum: { de: "Impressum", en: "Imprint" },
-  ueber: {
-    de: "Frederik Buchmann ist Industriedesigner. Er entwirft Möbel, Leuchten und Gegenstände für den Alltag.",
-    en: "Frederik Buchmann is an industrial designer. He designs furniture, lighting and everyday objects."
+  impressum: { de: "Impressum", en: "Legal Note" },
+  rechte: { de: "© 2026 Frederik Buchmann – Alle Rechte vorbehalten", en: "© 2026 Frederik Buchmann – All Rights Reserved" },
+  ueber1: {
+    de: "Frederik Buchmann ist Industriedesigner aus München.",
+    en: "Frederik Buchmann is an industrial designer based in Munich."
   },
-  beispiel: {
-    de: "(Beispieltext – hier schreibst du ein paar Sätze über dich.)",
-    en: "(Sample text – a few sentences about you go here.)"
+  ueber2: {
+    de: "Nach seinem Studium an der ECAL in Lausanne sammelte er Erfahrung in verschiedenen Designstudios, darunter als Designer bei IKEA in Älmhult, Schweden. Seit 2023 leitet er sein eigenes Studio in München, wo er an einer Vielzahl von Projekten arbeitet.",
+    en: "After studying at ECAL in Lausanne, he gained experience at various design studios, including as a designer at IKEA in Älmhult, Sweden. Since 2023 he has been running his own studio in Munich, where he works on a wide range of projects."
+  },
+  ueber3: {
+    de: "Seine Arbeit ist vielfältig und umfasst sowohl private Aufträge als auch Kooperationen mit Unternehmen sowie selbst initiierte Projekte in Zusammenarbeit mit Galerien. Einfache und ehrliche Formen und Materialien sind ein zentrales Merkmal seiner Arbeit.",
+    en: "His work is diverse, spanning private commissions, collaborations with companies and self-initiated projects with galleries. Simple, honest forms and materials are central to his work."
+  },
+  ueber4: {
+    de: "Zusätzlich zu seiner Tätigkeit als Designer führt er seit einigen Jahren sein eigenes Pizza-Catering „Pizza Fred“.",
+    en: "Alongside his work as a designer, he has been running his own pizza catering business, “Pizza Fred”, for several years."
+  },
+  ueber5: {
+    de: "Falls Ihnen seine Designs nicht gefallen und Sie lieber ein Event planen, bei dem es exzellente Pizza geben soll, schreiben Sie Pizza Fred gerne eine Anfrage per Mail:",
+    en: "If his designs aren’t for you and you would rather plan an event with excellent pizza, feel free to send Pizza Fred a request by email:"
   },
   kontakt: { de: "Kontakt", en: "Contact" },
   foto: { de: "Foto", en: "Photo" },
+  kunde: { de: "Kunde", en: "Client" },
+  ohneKunde: { de: "Free to edit", en: "Free to edit" },
   weiter: { de: "Nächstes Bild", en: "Next image" },
   zurueck: { de: "Vorheriges Bild", en: "Previous image" },
   suchen: { de: "Suchen …", en: "Search …" },
@@ -77,4 +92,10 @@ function wendeSpracheAn() {
     });
   }
   wendeSpracheAn();
+}
+
+// Zeile unter jedem Projekt: Titel – Jahr – Kunde: …
+function projektZeile(p, mitTitel = true) {
+  const kunde = uebersetze(TEXTE.kunde) + ": " + (p.client ? p.client : uebersetze(TEXTE.ohneKunde));
+  return [mitTitel ? uebersetze(p.titel) : "", p.jahr, kunde].filter(Boolean).join(" – ");
 }

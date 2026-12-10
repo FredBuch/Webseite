@@ -32,6 +32,7 @@
 </main>
 
 <footer>
+  <span data-t="rechte">© 2026 Frederik Buchmann – Alle Rechte vorbehalten</span>
   <a href="impressum.html" data-t="impressum">Impressum</a>
 </footer>
 
@@ -57,7 +58,7 @@
     document.getElementById('foto').src = 'bilder/' + b;
     document.getElementById('foto').alt = uebersetze(p.titel);
     document.getElementById('angaben').textContent =
-      [uebersetze(p.titel), p.jahr, p.client ? 'Client: ' + p.client : ''].filter(Boolean).join(', ');
+      projektZeile(p);
     document.getElementById('text').textContent = uebersetze(p.text);
     document.getElementById('zahl').textContent = (pos + 1) + ' / ' + alle.length;
   };
