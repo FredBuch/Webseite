@@ -1,4 +1,5 @@
 /* Einfaches Layout: weiß, schwarz, eine Schrift. */
+:root { --rand: 24px; } /* Rand links, rechts und oben gleich */
 * { box-sizing: border-box; min-width: 0; }
 html { color-scheme: light; }
 body {
@@ -14,12 +15,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid #111; outline-offset:
 /* Kopfzeile */
 header {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
-  padding: 20px max(4vw, 16px);
+  padding: calc(var(--rand) - 4px) var(--rand);
 }
 header nav { display: flex; gap: 20px; }
 header nav a[aria-current] { text-decoration: underline; }
 
-main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); } /* Impressum erst nach kurzem Scrollen */
+main { padding: 0 var(--rand) 40px; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); } /* Impressum erst nach kurzem Scrollen */
 
 /* Startseite: ein Bild nach dem anderen */
 .bild {
@@ -41,7 +42,7 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
 /* Übersicht: Kacheln */
 .kacheln {
   display: grid; gap: 48px 36px;
-  grid-template-columns: repeat(4, minmax(0, 1fr)); /* Desktop: 4 pro Reihe, Hochformat */
+  grid-template-columns: repeat(5, minmax(0, 1fr)); /* Desktop: 5 pro Reihe, Hochformat */
 }
 @media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; } }
 .kachel img {
@@ -50,7 +51,7 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
 .kachel span { display: block; padding-top: 6px; font-size: 14px; line-height: 1.35; }
 .kachel span span { display: inline; padding: 0; font-size: 13px; }
 .kachel:hover { text-decoration: none; }
-.kachel:hover img { opacity: .85; }
+
 
 /* Info */
 .info { display: grid; grid-template-columns: minmax(0, 640px) 1fr; gap: 40px; align-items: start; align-content: start; }
@@ -61,7 +62,7 @@ main { padding: 0 max(4vw, 16px) 40px; min-height: calc(100vh - 64px); min-heigh
 .info p { margin: 0 0 10px; }
 
 /* Fußzeile: nur das Impressum */
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 24px max(4vw, 16px) 28px; font-size: 13px; color: #888; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 24px var(--rand) 28px; font-size: 13px; color: #888; }
 
 /* Handy */
 @media (max-width: 600px) {
@@ -178,3 +179,14 @@ header nav { align-items: center; }
   header > a:first-child { white-space: nowrap; }
 }
 @media (max-width: 400px) { header { font-size: 12.5px; gap: 8px; } header nav { gap: 8px; } }
+@media (max-width: 600px) { :root { --rand: 16px; } }
+
+/* Kachel wächst beim Darüberfahren (siehe kacheln.js) */
+.kachel { position: relative; transition: transform .35s cubic-bezier(.2,.7,.2,1); transform-origin: center; will-change: transform; }
+.kachel.gross { z-index: 2; }
+
+/* Desktop: Kacheln nie so groß, dass weniger als 2 ganze Reihen auf den Bildschirm passen */
+@media (min-width: 1001px) {
+  .kacheln { max-width: calc((100vh - 250px) / 2 * 0.8 * 5 + 144px); }
+  @supports (height: 100svh) { .kacheln { max-width: calc((100svh - 250px) / 2 * 0.8 * 5 + 144px); } }
+}
