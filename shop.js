@@ -13,7 +13,7 @@
 const SHOP = [
   {
     titel: "Veneer Lamp",
-    preis: "",
+    preis: "320 €",
     text: {
       de: "Tischleuchte aus massiver bayerischer Esche mit gebogenem Eschenfurnier-Schirm. Jedes Stück ist ein Unikat. Handgemacht in München.",
       en: "Table lamp in solid Bavarian ash with a bent ash veneer shade. Every piece is unique. Handmade in Munich."

@@ -169,8 +169,8 @@ header nav { align-items: center; }
 
 /* Shop: Kaufen / Anfragen */
 .kauf { margin: 18px 0 0; }
-.knopf { display: inline-block; padding: 9px 22px; border: 1px solid #111; color: #111; }
-.knopf:hover { background: #111; color: #fff; text-decoration: none; }
+.knopf { display: inline-block; padding: 6px 0; color: #111; text-decoration: underline; text-underline-offset: 3px; }
+.knopf:hover { color: #888; }
 /* Handy: Name und Navigation (mit Shop) in einer Zeile */
 @media (max-width: 600px) {
   header { gap: 10px; font-size: 13.5px; }
