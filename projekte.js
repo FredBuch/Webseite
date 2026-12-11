@@ -28,7 +28,10 @@ const PROJEKTE = [
     jahr: "2026",
     client: "",
     foto: "Noel Richter",
-    text: { de: "", en: "" },
+    text: {
+      de: "Puffy Marcel bietet maximalen Komfort ohne klassische Polstertechnik. Vier farblich variierende, kissenartige Elemente liegen auf einem schlichten Unterbau aus Massivholz und Aluminiumrohr – der Körper berührt keine harte Struktur. Eine Sonderanfertigung für die Munich Design Days in Kollaboration mit Kvadrat.",
+      en: "Puffy Marcel offers maximum comfort without traditional upholstery. Four cushion-like elements in varying colours rest on a simple base of solid wood and aluminium tubing – the body never touches a hard structure. A special edition for Munich Design Days in collaboration with Kvadrat."
+    },
     bilder: ["marcel-2.jpg", "marcel-1.jpg", "marcel-3.jpg", "marcel-4.jpg", "marcel-5.jpg"]
   },
   {
