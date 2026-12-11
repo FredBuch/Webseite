@@ -7,7 +7,7 @@
 <meta name="description" content="Frederik Buchmann ist Industriedesigner. Alle Projekte: Möbel, Leuchten und Produkte.">
 <link rel="canonical" href="https://frederik-buchmann.de/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Frederik Buchmann", "jobTitle": "Industriedesigner", "url": "https://frederik-buchmann.de/", "brand": {"@type": "Brand", "name": "Frederik Buchmann Design"}}</script>
-<link rel="stylesheet" href="style.css?v=20261210-5">
+<link rel="stylesheet" href="style.css?v=20261211-1">
 </head>
 <body>
 <header>
@@ -34,10 +34,10 @@
   <a href="impressum.html" data-t="impressum">Impressum</a>
 </footer>
 
-<script src="projekte.js?v=20261210-5"></script>
-<script src="sprache.js?v=20261210-5"></script>
-<script src="suche.js?v=20261210-5"></script>
-<script src="kacheln.js?v=20261210-5"></script>
+<script src="projekte.js?v=20261211-1"></script>
+<script src="sprache.js?v=20261211-1"></script>
+<script src="suche.js?v=20261211-1"></script>
+<script src="kacheln.js?v=20261211-1"></script>
 <script>
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -62,7 +62,7 @@
     }).join('');
     document.getElementById('kacheln').innerHTML = html;
     // Info-Seite mitdurchsuchen
-    const info = norm(['Frederik Buchmann', alleTexte(TEXTE.ueber1), alleTexte(TEXTE.ueber2), alleTexte(TEXTE.ueber3), alleTexte(TEXTE.ueber4), alleTexte(TEXTE.ueber5), 'kontakt contact contact@fredpizzaservices.de'].join(' '));
+    const info = norm(['Frederik Buchmann', alleTexte(TEXTE.ueber1), alleTexte(TEXTE.ueber2), alleTexte(TEXTE.ueber3), alleTexte(TEXTE.ueber4), alleTexte(TEXTE.ueber5), 'kontakt contact design@frederik-buchmann.de contact@fredpizzaservices.de'].join(' '));
     const inInfo = !!q && q.split(/\s+/).every(w => info.includes(w));
     document.getElementById('info-treffer').hidden = !inInfo;
     document.getElementById('leer').hidden = !q || treffer > 0 || inInfo;

@@ -25,7 +25,7 @@ const SHOP = [
 ];
 
 // E-Mail-Adresse für Anfragen
-const SHOP_MAIL = "contact@fredpizzaservices.de";
+const SHOP_MAIL = "design@frederik-buchmann.de";
 
 // ------------------------------------------------------------
 //  Ab hier nichts ändern: jeder Artikel bekommt eine eigene Adresse,
