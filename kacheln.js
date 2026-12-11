@@ -10,7 +10,7 @@
   if (raster && mitMaus && !ruhig) {
     raster.addEventListener("mouseover", e => {
       const k = e.target.closest(".kachel");
-      if (!k || k.classList.contains("gross")) return;
+      if (!k || k.classList.contains("platzhalter") || k.classList.contains("gross")) return;
       const r = k.getBoundingClientRect();
       const dx = (window.innerWidth / 2) - (r.left + r.width / 2);
       const dy = (window.innerHeight / 2) - (r.top + r.height / 2);

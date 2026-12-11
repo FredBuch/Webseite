@@ -217,3 +217,16 @@ footer,
 .info-kontakt,
 .suche input::placeholder,
 #leer, #info-treffer { text-transform: lowercase; }
+
+/* Platzhalter-Kacheln auf „All“: hellgraue Fläche und zwei Balken statt Text */
+.kachel.platzhalter, .kachel.platzhalter * { cursor: default; }
+.platzhalter .ph-bild { aspect-ratio: 4 / 5; background: #f1f1f1; }
+.platzhalter .ph-zeile { height: 10px; margin-top: 10px; width: 55%; background: #f1f1f1; }
+.platzhalter .ph-zeile.kurz { margin-top: 7px; width: 80%; }
+
+/* Footer-Links + Datenschutz */
+.fuss-links { display: flex; gap: 20px; }
+.info h3 { font-size: inherit; font-weight: normal; color: #888; margin: 22px 0 4px; }
+.impressum .info-text { max-width: 640px; }
+
+.mwst { font-size: 11px; color: #999; }

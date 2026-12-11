@@ -5,6 +5,7 @@
 
 const TEXTE = {
   impressum: { de: "Impressum", en: "Legal Note" },
+  datenschutz: { de: "Datenschutz", en: "Privacy" },
   rechte: { de: "© 2026 Frederik Buchmann – Alle Rechte vorbehalten", en: "© 2026 Frederik Buchmann – All Rights Reserved" },
   ueber1: {
     de: "Frederik Buchmann ist ein französisch-deutscher Industriedesigner mit Sitz in München.",
@@ -29,6 +30,7 @@ const TEXTE = {
   kontakt: { de: "Kontakt", en: "Contact" },
   foto: { de: "Foto", en: "Photo" },
   preisAnfrage: { de: "Preis auf Anfrage", en: "Price on request" },
+  mwst: { de: "(inkl. MwSt.)", en: "(incl. VAT)" },
   kaufen: { de: "Kaufen", en: "Buy" },
   anfragen: { de: "Anfragen", en: "Enquire" },
   kunde: { de: "Kunde", en: "Client" },
