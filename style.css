@@ -205,3 +205,15 @@ header nav { align-items: center; }
 .bild.nach-links { cursor: var(--zeiger-links); }
 .kundenlink { text-decoration: underline; text-underline-offset: 3px; }
 .kundenlink:hover { color: #888; }
+
+/* Kleinschreibung für die Gestaltungselemente (Name, Navigation, Projektzeilen, Fußzeile).
+   Beschreibungen, Info-Text und Impressum bleiben normal geschrieben.
+   Rückgängig machen: diesen Block löschen. */
+header, header a, header button,
+#angaben, #angaben a,
+.kachel > span,
+footer,
+.knopf,
+.info-kontakt,
+.suche input::placeholder,
+#leer, #info-treffer { text-transform: lowercase; }
