@@ -45,6 +45,16 @@ const PROJEKTE = [
       en: "Ultra-flat-pack paper lamp with a metal wire construction. Available as a floor and a table version."
     },
     bilder: ["strandad-2.jpg", "strandad-1.jpg", "strandad-3.jpg", "strandad-4.jpg"]
+  },
+  {
+    titel: "Big Round Table",
+    jahr: "2025",
+    client: "Adidas",
+    text: {
+      de: "Ein riesiger runder Tisch für 45 Personen, gebaut in den Goldberg Studios für Adidas zum Champions-League-Finale 2025.",
+      en: "A huge round table for 45 guests, built at Goldberg Studios for Adidas for the 2025 Champions League final."
+    },
+    bilder: ["round-table-1.jpg", "round-table-2.jpg", "round-table-3.jpg", "round-table-4.jpg", "round-table-5.jpg", "round-table-6.jpg"]
   }
 ];
 
