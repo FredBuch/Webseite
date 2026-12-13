@@ -230,3 +230,16 @@ footer,
 .impressum .info-text { max-width: 640px; }
 
 .mwst { font-size: 11px; color: #999; }
+
+/* Info: Porträt passt sich immer der Fensterbreite an, nichts überlappt */
+.info { grid-template-columns: minmax(0, 640px) min(340px, 32vw); justify-content: space-between; }
+.info-seite { width: 100%; }
+.portrait-box { width: 100%; max-width: 340px; }
+.portrait-box img { width: 100%; height: auto; display: block; }
+@media (max-width: 760px) {
+  .info { grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
+          grid-template-areas: "text" "kontakt" "bild" "pizza"; row-gap: 28px; }
+  .info-pizza { padding-top: 12px; }
+  .info-seite { justify-self: stretch; justify-items: start; text-align: left; }
+  .portrait-box { max-width: 420px; }
+}
