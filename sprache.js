@@ -34,6 +34,7 @@ const TEXTE = {
   kaufen: { de: "Kaufen", en: "Buy" },
   anfragen: { de: "Anfragen", en: "Enquire" },
   kunde: { de: "Kunde", en: "Client" },
+  partner: { de: "In Zusammenarbeit mit", en: "In collaboration with" },
   ohneKunde: { de: "Free to edit", en: "Free to edit" },
   weiter: { de: "Nächstes Bild", en: "Next image" },
   zurueck: { de: "Vorheriges Bild", en: "Previous image" },

@@ -35,6 +35,28 @@ const PROJEKTE = [
     bilder: ["marcel-2.jpg", "marcel-1.jpg", "marcel-3.jpg", "marcel-4.jpg", "marcel-5.jpg"]
   },
   {
+    titel: "Beam Chair",
+    jahr: "2026",
+    client: "",
+    text: {
+      de: "Schnelles, experimentelles Projekt aus einem vorhandenen gebogenen Stahlträger. Sitz- und Rückenschale stammen aus früheren Projekten. Entstanden für die Ausstellung „Because you can't sit on a JPEG“ im Zirka.",
+      en: "A quick, experimental project built from an existing curved steel beam. The seat and back shells come from earlier projects. Made for the exhibition “Because you can't sit on a JPEG” at Zirka."
+    },
+    bilder: ["beam-chair-1.jpg", "beam-chair-2.jpg", "beam-chair-3.jpg", "beam-chair-4.jpg"]
+  },
+  {
+    titel: "Roof Lamp",
+    jahr: "2025",
+    client: "",
+    partner: "Guillaume Gindrat",
+    partnerLink: "https://guillaumegindrat.ch",
+    text: {
+      de: "Kleine Holzleuchte aus formgepresstem Furnier für ein gemütliches, warmes Licht. Entstanden für den Raawi Christmas Market in Kopenhagen.",
+      en: "A small wooden lamp made of moulded veneer for a cosy, warm light. Made for the Raawi Christmas Market in Copenhagen."
+    },
+    bilder: ["roof-lamp-1.jpg", "roof-lamp-2.jpg", "roof-lamp-3.jpg", "roof-lamp-4.jpg", "roof-lamp-5.jpg"]
+  },
+  {
     titel: "Strandad Floor and Table Lamp",
     kachelTitel: "Strandad Lamps",
     jahr: "2025",
