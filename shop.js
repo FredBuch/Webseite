@@ -19,7 +19,6 @@ const SHOP = [
       en: "Table lamp in solid Bavarian ash with a bent ash veneer shade. Every piece is unique. Handmade in Munich."
     },
     bilder: ["tischleuchte-1.jpg", "tischleuchte-2.jpg", "tischleuchte-3.jpg", "tischleuchte-4.jpg"],
-    foto: "Frederik Buchmann",
     link: ""
   }
 ];

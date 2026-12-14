@@ -17,7 +17,6 @@ const PROJEKTE = [
     titel: "Veneer Lamp",
     jahr: "2026",
     client: "",
-    foto: "Frederik Buchmann",
     text: {
       de: "Veneer Lamp oder Furnier Lampe steht immer unter Spannung. Nicht nur wegen des Stroms, vielmehr wegen des Eschenfurnierblatts, das in zwei schmale Nuten eingelassen ist und mit Spannung den Lampenschirm formt. Die Maserung des dünnen Holzes ist bei jeder Lampe einzigartig und lässt das Licht sanft durchscheinen. Rückwand und Sockel bestehen aus massivem bayerischen Eschenholz und dienen zunächst nur als tragende Struktur – auch wenn das Licht die Schönheit des Holzes auf dem Sockel zur Geltung bringt. Handgemacht in München.",
       en: "The Veneer Lamp is always under tension. Not just because of the electricity, but mostly because of the thin sheet of ash veneer, slotted into two narrow grooves and bent under tension to form the shade. Every piece has a unique grain that lets the light glow softly through. The back and base are made of solid Bavarian ash – serving merely as structural support, even if the light still brings out the beauty of the wood on the base. Handmade in Munich."
@@ -39,7 +38,6 @@ const PROJEKTE = [
     titel: "Beam Chair",
     jahr: "2026",
     client: "",
-    foto: "Frederik Buchmann",
     text: {
       de: "Schnelles, experimentelles Projekt aus einem vorhandenen gebogenen Stahlträger. Sitz- und Rückenschale stammen aus früheren Projekten. Entstanden für die Ausstellung „Because you can't sit on a JPEG“ im Zirka.",
       en: "A quick, experimental project built from an existing curved steel beam. The seat and back shells come from earlier projects. Made for the exhibition “Because you can't sit on a JPEG” at Zirka."
@@ -52,7 +50,6 @@ const PROJEKTE = [
     client: "",
     partner: "Guillaume Gindrat",
     partnerLink: "https://guillaumegindrat.ch",
-    foto: "Frederik Buchmann",
     text: {
       de: "Kleine Holzleuchte aus formgepresstem Furnier für ein gemütliches, warmes Licht. Entstanden für den Raawi Christmas Market in Kopenhagen.",
       en: "A small wooden lamp made of moulded veneer for a cosy, warm light. Made for the Raawi Christmas Market in Copenhagen."
@@ -69,7 +66,6 @@ const PROJEKTE = [
       de: "Ultraflach verpackbare Papierleuchte mit einer Konstruktion aus Metalldraht. Als Steh- und als Tischleuchte erhältlich.",
       en: "Ultra-flat-pack paper lamp with a metal wire construction. Available as a floor and a table version."
     },
-    foto: "Frederik Buchmann",
     fotoBild: { "strandad-4.jpg": "IKEA" },
     bilder: ["strandad-2.jpg", "strandad-1.jpg", "strandad-3.jpg", "strandad-4.jpg"]
   },
