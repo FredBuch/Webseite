@@ -7,6 +7,7 @@
 //  kachelTitel: "…"  = kürzerer Name nur unter der Kachel (kann fehlen).
 //  clientLink: "https://…"  = der Kundenname wird zum Link (kann fehlen).
 //  foto: "Name"  = Fotonachweis klein unter den Bildern (kann fehlen).
+//  fotoBild: { "bild.jpg": "Name" } = anderer Fotonachweis nur für einzelne Bilder.
 //  Die Bilder legst du in den Ordner "bilder".
 //  Reihenfolge hier = Reihenfolge auf der Webseite.
 // ============================================================
@@ -38,6 +39,7 @@ const PROJEKTE = [
     titel: "Beam Chair",
     jahr: "2026",
     client: "",
+    foto: "Frederik Buchmann",
     text: {
       de: "Schnelles, experimentelles Projekt aus einem vorhandenen gebogenen Stahlträger. Sitz- und Rückenschale stammen aus früheren Projekten. Entstanden für die Ausstellung „Because you can't sit on a JPEG“ im Zirka.",
       en: "A quick, experimental project built from an existing curved steel beam. The seat and back shells come from earlier projects. Made for the exhibition “Because you can't sit on a JPEG” at Zirka."
@@ -50,6 +52,7 @@ const PROJEKTE = [
     client: "",
     partner: "Guillaume Gindrat",
     partnerLink: "https://guillaumegindrat.ch",
+    foto: "Frederik Buchmann",
     text: {
       de: "Kleine Holzleuchte aus formgepresstem Furnier für ein gemütliches, warmes Licht. Entstanden für den Raawi Christmas Market in Kopenhagen.",
       en: "A small wooden lamp made of moulded veneer for a cosy, warm light. Made for the Raawi Christmas Market in Copenhagen."
@@ -66,6 +69,8 @@ const PROJEKTE = [
       de: "Ultraflach verpackbare Papierleuchte mit einer Konstruktion aus Metalldraht. Als Steh- und als Tischleuchte erhältlich.",
       en: "Ultra-flat-pack paper lamp with a metal wire construction. Available as a floor and a table version."
     },
+    foto: "Frederik Buchmann",
+    fotoBild: { "strandad-4.jpg": "IKEA" },
     bilder: ["strandad-2.jpg", "strandad-1.jpg", "strandad-3.jpg", "strandad-4.jpg"]
   },
   {
