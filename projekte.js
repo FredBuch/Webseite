@@ -24,7 +24,7 @@ const PROJEKTE = [
     bilder: ["tischleuchte-1.jpg", "tischleuchte-2.jpg", "tischleuchte-3.jpg", "tischleuchte-4.jpg"]
   },
   {
-    titel: "Marcel",
+    titel: "Marcel 2.0",
     jahr: "2026",
     client: "",
     foto: "Noel Richter",
@@ -78,6 +78,27 @@ const PROJEKTE = [
       en: "A huge round table for 45 guests, built at Goldberg Studios for Adidas for the 2025 Champions League final."
     },
     bilder: ["round-table-1.jpg", "round-table-2.jpg", "round-table-3.jpg", "round-table-4.jpg", "round-table-5.jpg", "round-table-6.jpg"]
+  },
+  {
+    titel: "Marcel 1.0",
+    jahr: "2023",
+    client: "ECAL",
+    text: { de: "", en: "" },
+    bilder: ["marcel-1-0-1.jpg", "marcel-1-0-2.jpg", "marcel-1-0-3.jpg", "marcel-1-0-4.jpg", "marcel-1-0-5.jpg", "marcel-1-0-6.jpg", "marcel-1-0-7.jpg", "marcel-1-0-8.jpg", "marcel-1-0-9.jpg", "marcel-1-0-10.jpg", "marcel-1-0-11.jpg", "marcel-1-0-12.jpg"]
+  },
+  {
+    titel: "Simon Chair",
+    jahr: "2022",
+    client: "ECAL",
+    text: { de: "", en: "" },
+    bilder: ["simon-chair-1.jpg", "simon-chair-2.jpg", "simon-chair-3.jpg", "simon-chair-4.jpg", "simon-chair-5.jpg", "simon-chair-6.jpg", "simon-chair-7.jpg", "simon-chair-8.jpg"]
+  },
+  {
+    titel: "Groove Ladder",
+    jahr: "2021",
+    client: "ECAL",
+    text: { de: "", en: "" },
+    bilder: ["groove-ladder-1.jpg", "groove-ladder-2.jpg", "groove-ladder-3.jpg", "groove-ladder-4.jpg", "groove-ladder-5.jpg"]
   }
 ];
 
